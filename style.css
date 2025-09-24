@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Jersey+10&display=swap');
+
+* {
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+    font-family: "DM Sans", sans-serif;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(23, 22, 22);
+    color: #fff;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    /* background-color: rgb(32, 31, 31); */
+    border-radius: 13px;
+    padding: 30px;
+    transition: background-color 0.3s ease;
+}
+
+.column {
+    min-height: 500px;
+    width: 350px;
+    border: 2px solid rgb(228, 226, 226);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: none;
+
+}
+
+.column.drag-over {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.heading {
+    width: 300px;
+    display: flex;
+    margin-bottom: 30px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cardContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.card {
+    /* border: 2px solid rgb(228, 226, 226); */
+    width: 300px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 14px;
+    background-color: #6c66663f;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    cursor: grab;
+    position: relative;
+}
+
+.card:hover {
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.233);
+    transform: translateY(-5px);
+}
+
+.card.dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+    cursor: grabbing;
+    z-index: 1000;
+}
+
+.drag-handle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: rgba(255, 255, 255, 0.3);
+    /* Light gray color */
+    font-size: 18px;
+    cursor: grab;
+}
+
+.option {
+    cursor: pointer;
+    /* display: flex;
+    justify-content: end; */
+}
+
+.option-container {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    min-width: 160px;
+    top: 20px;
+    right: 0;
+    border: 1px solid white;
+    border-radius: 8px;
+    z-index: 1000;
+    display: none;
+    background-color: rgb(40, 40, 40);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    font-size: 14px;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 10px 10px;
+    cursor: pointer;
+    border-bottom: 1px solid white;
+    color: white;
+    transition: background-color 0.2s ease;
+}
+
+.delete-option {
+    color: red
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background-color: rgb(60, 60, 60);
+}
+
+.addTodo {
+    width: 300px;
+    display: flex;
+    justify-content: start;
+    gap: 20px;
+    align-items: center;
+    padding: 20px 0px;
+    color: grey;
+    /* transition: 1000ms; */
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background-color: rgb(23, 22, 22);
+
+}
+
+
+.addTask:hover {
+    color: rgb(211, 206, 206);
+}
+
+.card-content {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+
+.date {
+    margin-top: 10px;
+    display: block;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.checkbox {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid gray;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    background: white;
+    /* keep inside white */
+}
+
+
+.checkbox.todo {
+    border-color: rgb(221, 126, 30);
+}
+
+.checkbox.InProgress {
+    border-color: gold;
+}
+
+.checkbox.onHold {
+    border-color: red;
+}
+
+.checkbox.done {
+    border-color: green;
+}
+
+.checkbox:checked {
+    border-color: rgb(231, 231, 231);
+    /* border disappears */
+    background: white;
+    /* stays white */
+}
+
+/* Show grey tick mark on check */
+.checkbox:checked::after {
+    content: "✔";
+    /* checkmark */
+    font-size: 12px;
+    color: grey;
+    /* tick color */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.date-container {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+}
+
+.title-input {
+    height: 30px;
+    width: 225px;
+    font-size: 21px;
+    border-radius: 5px;
+    border: 1px solid rgb(179, 175, 175);
+    background-color: black;
+    color: white;
+}
+
+.titleSpan {
+    font-size: 21px;
+}
+
+.edit-input {
+    height: 30px;
+    width: 225px;
+    font-size: 21px;
+    border-radius: 5px;
+    border: 1px solid rgb(179, 175, 175);
+    background-color: black;
+    color: white;
+}
+
+.date-input {
+    border: none;
+    background: transparent;
+    outline: none;
+    color: #fff;
+    font-size: 14px;
+    display: none;
+}
+
+.date-input::-webkit-calendar-picker-indicator {
+    background-color: #2928283f;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.calendar-icon {
+    display: flex;
+    align-items: center;
+}
+
+
+.date-display {
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.todo {
+    color: rgb(221, 126, 30);
+}
+
+.InProgress {
+    color: yellow;
+}
+
+.onHold {
+    color: red;
+}
+
+.done {
+    color: green
+}

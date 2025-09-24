@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>taskify</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="todo column" data-column="todo">
+            <div class="heading">
+                <h2>To Do</h2>
+                <div class="option-container">
+                    <img src="dots.svg" alt="option" class="option">
+
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item delete-option">Delete All Tasks</div>
+                        <div class="dropdown-item">Delete Completed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="cardContainer">
+            </div>
+            <div class="addTodo">
+                <button id="todoAddBtn"><img src="addSign.svg" alt="" class="addSign"></button>
+                <div class="addTask">Add Task</div>
+            </div>
+        </div>
+
+        <div class="InProgress column" data-column="InProgress">
+            <div class="heading">
+                <h2>In Progress</h2>
+                <div class="option-container">
+                    <img src="dots.svg" alt="option" class="option">
+
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item delete-option">Delete All Tasks</div>
+                        <div class="dropdown-item">Delete Completed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="cardContainer">
+            </div>
+            <div class="addTodo">
+                <button id="InProgressAddBtn"><img src="addSign.svg" alt="" class="addSign"></button>
+                <div class="addTask">Add Task</div>
+            </div>
+        </div>
+
+        <div class="onHold column" data-column="onHold">
+            <div class="heading">
+                <h2>On Hold</h2>
+                <div class="option-container">
+                    <img src="dots.svg" alt="option" class="option">
+
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item delete-option">Delete All Tasks</div>
+                        <div class="dropdown-item">Delete Completed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="cardContainer">
+            </div>
+            <div class="addTodo">
+                <button id="onHoldAddBtn"><img src="addSign.svg" alt="" class="addSign"></button>
+                <div class="addTask">Add Task</div>
+            </div>
+        </div>
+
+        <div class="done column" data-column="done">
+            <div class="heading">
+                <h2>Done</h2>
+                <div class="option-container">
+                    <img src="dots.svg" alt="option" class="option">
+
+                    <div class="dropdown-menu">
+                        <div class="dropdown-item delete-option">Delete All Tasks</div>
+                        <div class="dropdown-item">Delete Completed</div>
+                    </div>
+                </div>
+            </div>
+            <div class="cardContainer">
+            </div>
+            <div class="addTodo">
+                <button id="doneAddBtn"><img src="addSign.svg" alt="" class="addSign"></button>
+                <div class="addTask">Add Task</div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
